@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36203.30 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Admin Panal", "Admin Panal\Admin Panal.csproj", "{1DBFCAB9-2CCA-46FF-84AC-4C6F05AF38F6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1DBFCAB9-2CCA-46FF-84AC-4C6F05AF38F6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1DBFCAB9-2CCA-46FF-84AC-4C6F05AF38F6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1DBFCAB9-2CCA-46FF-84AC-4C6F05AF38F6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1DBFCAB9-2CCA-46FF-84AC-4C6F05AF38F6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0AB6160B-C3D7-4905-870E-F9EE3999BBFB}
+	EndGlobalSection
+EndGlobal

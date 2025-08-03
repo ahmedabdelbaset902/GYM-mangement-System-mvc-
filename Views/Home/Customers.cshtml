@@ -1,0 +1,82 @@
+﻿ <!-- partial -->
+@model List<Admin_Panal.Model.Customers>
+
+
+
+<div class="card"  style="width:100%;" >
+        <div class="card-body" >
+            <h1 style="text-align:center">  العملاء ألمشتركون   </h1>
+            <div class="card-description">
+                <a asp-controller="Home" asp-action="AddCustomers" class="btn btn-gradient-primary btn-fw"><h3>أضافه متدرب </h3> </a>
+            </div>
+        <table id="order-listing" class="table table-striped">
+                <thead>
+                    <tr>
+
+
+                        <th style="font-size:25px; font-weight:600;">اسم المتدرب  </th>
+                    <th style="font-size:25px; font-weight:600;">تاريخ البدء</th>
+                    <th style="font-size:25px; font-weight:600;" >تاريخ الانتهاء </th>
+                    <th style="font-size:25px; font-weight:600;"> الاشتراك</th>
+                    <th style="font-size:25px; font-weight:600;" >رقم الهاتف </th>
+                    <th style="font-size:25px; font-weight:600; " >  التحكم في بيانات  العميل   </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var customers in Model)
+                    {
+                        <tr>
+                        <td class="py-1" style="font-size:16px; font-weight:600;">@customers.Name</td>
+                        <td style="font-size:16px; font-weight:600;">
+                            @(customers.StartDate?.ToString("dd/MM/yyyy"))
+                        </td>
+                        <td style="font-size:16px; font-weight:600;">
+                            @(customers.EndDate?.ToString("dd/MM/yyyy"))
+                        </td>
+                        <td style="font-size:16px; font-weight:600;" >ج  @customers.Price</td>
+                        <td style="font-size:16px; font-weight:600;">@customers.PhoneNumber</td>
+                            <td>
+                                <a asp-controller="Home" asp-action="AddCustomers" asp-route-id="@customers.CustomerId" class="btn btn-gradient-info btn-fw" style="font-size:20px;font-weight:bold,600;"> تعديل  </a>
+
+
+                                <form asp-controller="Home" asp-action="DeleteItem" asp-route-id="@customers.CustomerId" method="post" style="display:inline;" onsubmit="return confirm('هل انت متأكد في حذف هذا العميل ؟');">
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit" class="btn btn-gradient-danger btn-fw" style="font-size:20px;font-weight:bold,900;">حذف</button>
+                                </form>
+                            </td>
+
+
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+</div>
+</div>
+ 
+
+
+
+
+
+@section Scripts
+{
+   
+    <!-- Plugin js for this page -->
+    <script src="~/AdminPanal/vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="~/AdminPanal/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="~/AdminPanal/js/off-canvas.js"></script>
+    <script src="~/AdminPanal/js/hoverable-collapse.js"></script>
+    <script src="~/AdminPanal/js/misc.js"></script>
+    <script src="~/AdminPanal/js/settings.js"></script>
+    <script src="~/AdminPanal/js/todolist.js"></script>
+    <script src="~/AdminPanal/js/jquery.cookie.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <script src="~/AdminPanal/js/data-table.js"></script>
+}
+
